@@ -1,0 +1,78 @@
+#============================
+# Get all bundles of a user #
+#============================
+bundles:
+  get:
+    summary: Get all bundles
+    responses:
+      "200":
+        description: List of all bundles
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: "../components/schemas/Bundles.yaml#/bundles"
+                links:
+                  types: object
+                  properties:
+                    first: { type: string }
+                    last: { type: string }
+                    prev: { type: string, nullable: true }
+                    next: { type: string, nullable: true }
+                meta:
+                  type: object
+                  properties:
+                    current_page: { type: integer }
+                    last_page: { type: integer }
+                    per_page: { type: integer }
+                    total: { type: integer }
+#===================================================
+# merge multiple document into one single document #
+#===================================================
+merge-documents:
+  post:
+    summary: Merge selected PDF documents into a new bundle document
+    parameters:
+      - in: path
+        name: bundleId
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/MergeDocumentsRequest"
+    responses:
+      "201":
+        description: Merged PDF saved successfully
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MergeDocumentsResponse"
+      "422":
+        description: Validation error or selected documents cannot be merged
+
+#========================
+#   Export a Bundle     #
+#========================
+export:
+  post:
+    summary: start bundle export
+    responses:
+      "202":
+        description: creates a queue job and returns its id
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                export_id:
+                  type: string

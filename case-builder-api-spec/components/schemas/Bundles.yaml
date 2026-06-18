@@ -1,0 +1,23 @@
+Bundle:
+  type: object
+  properties:
+    id:
+      type: string
+    name:
+      type: string
+    case_number:
+      type: string
+    total_documents:
+      type: integer
+    metadata:
+      type: object
+      nullable: true
+    status:
+      type: string
+      enum: [In Progress, Completed, Archieved]
+    created_at:
+      type: string
+      nullable: true
+    updated_at:
+      type: string
+      nullable: true

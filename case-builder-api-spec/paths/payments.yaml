@@ -1,0 +1,39 @@
+create-payment:
+  post:
+    summary: Create a PayPal subscription checkout
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - planId
+            properties:
+              planId:
+                type: string
+
+    responses:
+      '200':
+        description: Checkout URL created successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - success
+                - checkoutUrl
+                - subscriptionId
+              properties:
+                success:
+                  type: boolean
+                  example: true
+
+                checkoutUrl:
+                  type: string
+                  format: uri
+                  example: https://www.paypal.com/webapps/billing/subscriptions?ba_token=...
+
+                subscriptionId:
+                  type: string
+                  example: I-ABCDEFG12345

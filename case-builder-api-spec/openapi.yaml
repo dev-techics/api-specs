@@ -6,196 +6,47 @@ info:
 
 servers:
   - url: http://localhost:8000/api
+  - url: https://verify.techics.com/api
 
 paths:
+
+  #==========================
+  #   Authentication apis   #
+  #==========================
   /register:
-    post:
-      summary: Register a user
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [name, email, password]
-              properties:
-                name:
-                  type: string
-                email:
-                  type: string
-                  format: email
-                password:
-                  type: string
-      responses:
-        "201":
-          description: Returns the registered user
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                  user:
-                    type: object
-                  access_token:
-                    type: string
-                  token_type:
-                    type: string
+    $ref: './paths/auth.yaml#/register'
   
   /login:
-    post:
-      summary: Login a user
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [email, password]
-              properties:
-                email:
-                  type: string
-                  format: email
-                password:
-                  type: string
-      responses:
-        "200":
-          description: Returns the logged in user and access token
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                  user:
-                    type: object
-                  access_token:
-                    type: string
-                  token_type:
-                    type: string
+    $ref: './paths/auth.yaml#/login'
   
   /forgot-password:
-    post:
-      summary: Request a password reset
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [email]
-              properties:
-                email:
-                  type: string
-                  format: email
-      responses:
-        "200":
-          description: Password reset email sent
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-        
+    $ref: './paths/auth.yaml#/forgot-password'
+  
+  #==========================
+  #   Bundle Apis (Web)     #
+  #==========================
   /bundles:
-    get:
-      summary: Get all bundles
-      responses:
-        "200":
-          description: List of all bundles
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: "#/components/schemas/Bundle"
-                  links:
-                    types: object
-                    properties:
-                      first: { type: string }
-                      last: { type: string }
-                      prev: { type: string, nullable: true }
-                      next: { type: string, nullable: true }
-                  meta:
-                    type: object
-                    properties:
-                      current_page: { type: integer }
-                      last_page: { type: integer }
-                      per_page: { type: integer }
-                      total: { type: integer }
+    $ref: './paths/bundles.yaml#/bundles'
   
   /bundles/{bundleId}/documents/merge:
-    post:
-      summary: Merge selected PDF documents into a new bundle document
-      parameters:
-        - in: path
-          name: bundleId
-          required: true
-          schema:
-            type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/MergeDocumentsRequest"
-      responses:
-        "201":
-          description: Merged PDF saved successfully
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/MergeDocumentsResponse"
-        "422":
-          description: Validation error or selected documents cannot be merged
+    $ref: './paths/bundles.yaml#/merge-documents'
   
   /bundles/{bundleId}/export:
-    post:
-      summary: start bundle export
-      responses:
-        "202":
-          description: creates a queue job and returns its id
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                  export_id:
-                    type: string
+    $ref: './paths/bundles.yaml#/export'
+
+  #======================
+  #   Payment api's     #
+  #======================
+  /subscription/create-payment:
+    $ref: './paths/payments.yaml#/create-payment'
+
+#=========================
+#   Reusable components  #
+#=========================
 components:
   schemas:
     Bundle:
-      type: object
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        case_number:
-          type: string
-        total_documents:
-          type: integer
-        metadata:
-          type: object
-          nullable: true
-        status:
-          type: string
-          enum: [In Progress, Completed, Archieved]
-        created_at:
-          type: string
-          nullable: true
-        updated_at:
-          type: string
-          nullable: true
+      $ref: './components/schemas/Bundles.yaml#bundles'
     MergeDocumentsRequest:
       type: object
       required: [document_ids, name]
