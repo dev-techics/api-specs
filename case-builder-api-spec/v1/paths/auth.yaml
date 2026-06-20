@@ -1,0 +1,113 @@
+#==========================
+#     Register a User     #
+#==========================
+register:
+  post:
+    summary: Register a user
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [name, email, password]
+            properties:
+              name:
+                type: string
+              email:
+                type: string
+                format: email
+              password:
+                type: string
+    responses:
+      "201":
+        description: Returns the registered user
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                user:
+                  type: object
+                access_token:
+                  type: string
+                token_type:
+                  type: string
+#==========================
+#     Login a User        #
+#==========================
+login:
+  post:
+    summary: Login a user
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [email, password]
+            properties:
+              email:
+                type: string
+                format: email
+              password:
+                type: string
+    responses:
+      "200":
+        description: Returns the logged in user and access token
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                user:
+                  type: object
+                access_token:
+                  type: string
+                token_type:
+                  type: string
+                license:
+                  type: object | null
+      "422":
+        description: Returns authentication error with a message
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message: 
+                  type: boolean
+                errors: 
+                  type: object
+
+#===================================
+#       Forget Password            #
+#===================================
+forgot-password:
+    post:
+      summary: Request a password reset
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        "200":
+          description: Password reset email sent
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string

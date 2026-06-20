@@ -32,6 +32,9 @@ register:
                   type: string
                 token_type:
                   type: string
+#===============================
+#     Login Spec               #
+#===============================
 login:
   post:
     summary: Login a user
@@ -54,41 +57,44 @@ login:
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                message:
-                  type: string
-                user:
-                  type: object
-                access_token:
-                  type: string
-                token_type:
-                  type: string
+              $ref: "../components/schemas/Auth.yaml#/LoginSuccessResponse"
+      "401":
+        description: Returns authentication error with a message
+        content:
+          application/json:
+            schema:
+              $ref: "../components/schemas/Auth.yaml#/ErrorResponse"
+      "422":
+        description: Validation failed for one or more fields
+        content:
+          application/json:
+            schema:
+              $ref: "../components/schemas/Auth.yaml#/ValidationErrorResponse"
 
 #===================================
 #       Forget Password            #
 #===================================
 forgot-password:
-    post:
-      summary: Request a password reset
-      requestBody:
-        required: true
+  post:
+    summary: Request a password reset
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [email]
+            properties:
+              email:
+                type: string
+                format: email
+    responses:
+      "200":
+        description: Password reset email sent
         content:
           application/json:
             schema:
               type: object
-              required: [email]
               properties:
-                email:
+                message:
                   type: string
-                  format: email
-      responses:
-        "200":
-          description: Password reset email sent
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
