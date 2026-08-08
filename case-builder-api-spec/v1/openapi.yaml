@@ -28,6 +28,9 @@ paths:
   /bundles:
     $ref: './paths/bundles.yaml#/bundles'
   
+  /bundles/{bundleId}/documents:
+    $ref: './paths/bundles.yaml$/documents'
+    
   /bundles/{bundleId}/documents/merge:
     $ref: './paths/bundles.yaml#/merge-documents'
   

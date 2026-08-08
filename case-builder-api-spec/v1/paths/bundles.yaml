@@ -30,6 +30,76 @@ bundles:
                     last_page: { type: integer }
                     per_page: { type: integer }
                     total: { type: integer }
+
+#===================================
+# Create a new bundle
+#===================================
+
+#add here
+
+#===================================
+#   Get all documents of a bundle
+#===================================
+documents:
+  get:
+    summary: Get all documents of a bundle
+    responses:
+      "200":
+        description: Get the document tree of a bundle
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+                - name
+                - type
+                - nodes
+                - children
+                - rootIds
+              properties:
+                id:
+                  type: string
+                  description: Bundle public ID
+                name:
+                  type: string
+                type:
+                  type: string
+                  enum: [folder]
+                nodes:
+                  type: object
+                  additionalProperties:
+                    type: object
+                    required:
+                      - id
+                      - name
+                      - type
+                      - parentId
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      type:
+                        type: string
+                        enum: [file, folder]
+                      parentId:
+                        type: string
+                        nullable: true
+                      url:
+                        type: string
+                        nullable: true
+                children:
+                  type: object
+                  additionalProperties:
+                    type: array
+                    items:
+                      type: string
+                rootIds:
+                  type: array
+                  items:
+                    type: string
+
 #===================================================
 # merge multiple document into one single document #
 #===================================================
